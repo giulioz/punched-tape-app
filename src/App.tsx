@@ -1,35 +1,55 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState, useRef } from "react";
+import { CameraUI } from "./components/CameraUI";
+import { CameraOverlay } from "./components/CameraOverlay";
+import { useFrameAnalysis } from "./hooks/useFrameAnalysis";
+import { useCameraStream } from "./hooks/useCameraStream";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [isActive, setIsActive] = useState(false);
+
+  const videoDimensions = useCameraStream({
+    videoRef,
+    constraints: { facingMode: "environment" },
+  });
+
+  const letters = useFrameAnalysis({
+    videoRef,
+    canvasRef,
+    isActive,
+  });
+
+  const toggleCamera = () => {
+    setIsActive((prev) => !prev);
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="app-container">
+      <header className="app-header">Punched Tape Decoder</header>
+
+      <video
+        ref={videoRef}
+        autoPlay
+        playsInline
+        muted
+        className="camera-video"
+      />
+
+      <canvas ref={canvasRef} style={{ display: "none" }} />
+
+      {isActive && videoDimensions.width > 0 && (
+        <CameraOverlay
+          letters={letters}
+          videoWidth={videoDimensions.width}
+          videoHeight={videoDimensions.height}
+        />
+      )}
+
+      <CameraUI isActive={isActive} onToggle={toggleCamera} />
+    </div>
+  );
 }
 
-export default App
+export default App;
