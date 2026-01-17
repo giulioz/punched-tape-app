@@ -10,19 +10,17 @@
 
 .app-header {
   position: absolute;
-  top: var(--spacing-lg);
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--color-white);
-  font-size: var(--font-size-lg);
-  font-weight: 600;
-  text-align: center;
-  background: var(--color-black-alpha-50);
-  padding: var(--spacing-md) var(--spacing-lg);
-  border-radius: var(--border-radius-lg);
-  backdrop-filter: blur(var(--blur-amount));
+  top:0;
+  left:0;
   z-index: var(--z-header);
-  letter-spacing: 0.5px;
+  padding: var(--spacing-md);
+}
+
+.app-logo {
+  height: auto;
+  max-width: 300px;
+  width: 100%;
+  display: block;
 }
 
 .camera-video {
@@ -50,14 +48,13 @@
 .letter-marker {
   position: absolute;
   transform: translate(-50%, -50%);
-  background: var(--color-red-alpha);
+  background: var(--color-black-alpha-50);
   color: var(--color-white);
   font-weight: bold;
   font-size: var(--font-size-base);
   padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: var(--border-radius-sm);
-  border: var(--border-width-thin) solid var(--color-white);
-  box-shadow: 0 var(--border-width-thin) var(--spacing-xs) var(--color-shadow);
+  backdrop-filter: blur(var(--blur-amount));
   pointer-events: none;
   z-index: var(--z-letters);
 }

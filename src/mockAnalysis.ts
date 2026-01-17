@@ -31,7 +31,7 @@ export async function analyzeImage(
     // Generate random but fixed positions for the letters
     // Simulating a punched tape pattern - letters arranged horizontally
     const centerY = height / 2;
-    const spacing = width / 8; // Space letters evenly across the width
+    const spacing = 20; // Space letters evenly across the width
     const startX = width / 4;
 
     cachedPositions = [

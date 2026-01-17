@@ -27,7 +27,9 @@ function App() {
 
   return (
     <div className="app-container">
-      <header className="app-header">Punched Tape Decoder</header>
+      <header className="app-header">
+        <img src="/logo.webp" alt="Punched Tape Decoder" className="app-logo" />
+      </header>
 
       <video
         ref={videoRef}
